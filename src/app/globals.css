@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ---------- Root Variables ---------- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Fonts (fallback stacks or from next/font) */
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: var(--font-geist-sans); /* Geist Sans from next/font */
+  --font-mono: var(--font-geist-mono); /* Geist Mono from next/font */
+}
+
+/* ---------- Local Font: SuisseIntl-Medium ---------- */
+@font-face {
+  font-family: "SuisseIntl-Medium";
+  src: url("/fonts/SuisseIntl-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+/* Utility class to apply SuisseIntl */
+.font-suisse {
+  font-family: "SuisseIntl-Medium", serif;
+  font-weight: 500;
+}
+
+/* Utility class: Arial Bold */
+.font-arial-bold {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+}
+
+/* Utility class: Arial Semi-Bold */
+.font-arial-semibold {
+  font-family: sans-serif;
+  font-weight: 600;
+}
+
+/* Utility class: Serif Semibold */
+.font-serif {
+  font-family: serif;
+  font-weight: 400;
+}
+
+/* ---------- Tailwind Theme Bridge ---------- */
+:root {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* map Tailwind font utilities */
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* ---------- Dark Mode ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ---------- Base Styles ---------- */
+body {
+  top: 0;
+  overflow-x: hidden;
+
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-serif);
+}
+
+
+@layer utilities {
+  @media (min-width: 1440px) {
+    .xxl {
+      min-height: 801px;
+    }
+  }
+}
+
+
+@layer utilities {
+  @media (min-width: 1440px) {
+    .xxll {
+      min-height: 471px;
+    }
+  }
+}
